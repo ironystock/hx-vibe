@@ -1,0 +1,15 @@
+{
+  "name": "hyperplot",
+  "version": "0.20.0+a8981896",
+  "description": "Agent Skill for hyperplot. Live charts your server draws as SVG. No client chart library.",
+  "author": {
+    "name": "ironystock"
+  },
+  "homepage": "https://hyperplot.vibehyper.media",
+  "repository": "https://github.com/ironystock/hyperplot",
+  "license": "MIT",
+  "keywords": [
+    "htmx",
+    "htmx-4"
+  ]
+}

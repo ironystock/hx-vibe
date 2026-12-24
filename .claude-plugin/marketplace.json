@@ -1,0 +1,20 @@
+{
+  "name": "hx-vibe",
+  "owner": {
+    "name": "vibehyper.media",
+    "url": "https://vibehyper.media"
+  },
+  "description": "Agent Skills for the htmx 4 projects on vibehyper.media.",
+  "plugins": [
+    {
+      "name": "hyperplot",
+      "source": "./plugins/hyperplot",
+      "description": "Agent Skill for hyperplot. Live charts your server draws as SVG. No client chart library."
+    },
+    {
+      "name": "handrail",
+      "source": "./plugins/handrail",
+      "description": "Agent Skill for handrail. An agent-first extension for htmx 4: lets agents read and drive the same page a person uses."
+    }
+  ]
+}

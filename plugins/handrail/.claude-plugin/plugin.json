@@ -1,0 +1,15 @@
+{
+  "name": "handrail",
+  "version": "0.1.2+f45161b7",
+  "description": "Agent Skill for handrail. An agent-first extension for htmx 4: lets agents read and drive the same page a person uses.",
+  "author": {
+    "name": "ironystock"
+  },
+  "homepage": "https://handrail.vibehyper.media",
+  "repository": "https://github.com/ironystock/handrail",
+  "license": "MIT",
+  "keywords": [
+    "htmx",
+    "htmx-4"
+  ]
+}
