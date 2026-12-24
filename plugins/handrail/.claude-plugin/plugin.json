@@ -1,6 +1,6 @@
 {
   "name": "handrail",
-  "version": "0.1.2+95f7824b",
+  "version": "0.1.2+c20c70ff",
   "description": "Teaches Claude to build htmx 4 pages that an AI agent and a person can use together, where the person approves the actions you mark.",
   "author": {
     "name": "ironystock"

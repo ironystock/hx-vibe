@@ -69,7 +69,7 @@ Condensed from upstream's client/README.md, spec/spec.md, docs/htmx.md, README.m
 
 ## Load order
 
-htmx, then handrail, then the page's own script. Don't `defer` htmx or handrail, and load handrail before any other htmx extension. The script isn't in this skill: if the project doesn't have it, ask the person before you add it. It is `client/hx-handrail.js`, or `client/hx-handrail.min.js`, the same script minified, in [client/ at v0.1.2 (43d36b4)](https://github.com/ironystock/handrail/tree/43d36b41a8b2/client); serve it from the project's own origin. A page that sets `extensions` in `htmx-config` must list `handrail`. Upstream's tags, verbatim:
+htmx, then handrail, then the page's own script. Don't `defer` htmx or handrail, and load handrail before any other htmx extension. The script isn't in this skill: if the project doesn't have it, ask the person before you add it. Ask about the Go helpers too. The script is `client/hx-handrail.js`, or `client/hx-handrail.min.js`, the same script minified, in [client/ at v0.1.2 (43d36b4)](https://github.com/ironystock/handrail/tree/43d36b41a8b2/client); serve it from the project's own origin. A page that sets `extensions` in `htmx-config` must list `handrail`. Upstream's tags, verbatim:
 
 *From [docs/htmx.md, lines 14–18](https://github.com/ironystock/handrail/blob/43d36b41a8b2/docs/htmx.md#L14-L18) at v0.1.2 (43d36b4):*
 
