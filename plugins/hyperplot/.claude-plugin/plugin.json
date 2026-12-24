@@ -1,6 +1,6 @@
 {
   "name": "hyperplot",
-  "version": "0.20.0+aa85be8a",
+  "version": "0.20.0+58e1b962",
   "description": "Teaches Claude to add live charts to htmx 4 pages. Your server draws them as SVG, in Go, Python, Node or any other language, with no chart library in the browser.",
   "author": {
     "name": "ironystock"
