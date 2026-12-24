@@ -10,7 +10,7 @@ From api.json, which tools/apidoc writes with go/doc over the module at the pin;
 
 ## Contents
 
-Search this file for `### func Name`, `### type Name` or `Type) Method` and read that part, rather than all of it. Methods, constants and variables stand under their type or package.
+Search this file for `^### func Name`, `^### type Name` or, for a method, `Type\) Method` (regular expressions) and read that part, rather than all of it. Methods, constants and variables stand under their type or package.
 
 - **package client**: `BrushHandler`, `BrushJS`, `Handler`, `JS`, `MarksHandler`, `MarksJS`, `TweenHandler`, `TweenJS`
 - **package hx**: `CheckPTag`, `IsPartial`, `IsRequest`, `Partial`, `Size`, `Tag`, `Brush`, `Brushed`, `Selection`, `Selected`, `Stream`, `NewStream`

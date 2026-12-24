@@ -1,6 +1,6 @@
 {
   "name": "handrail",
-  "version": "0.1.2+0e7999d6",
+  "version": "0.1.2+3a59cfe0",
   "description": "Teaches Claude to build htmx 4 pages that an AI agent and a person can use together, where the person approves the actions you mark.",
   "author": {
     "name": "ironystock"
@@ -10,6 +10,7 @@
   "supportUrl": "https://github.com/ironystock/hx-vibe/issues",
   "repository": "https://github.com/ironystock/handrail",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "ai-agents",
     "human-in-the-loop",
