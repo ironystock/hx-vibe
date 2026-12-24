@@ -1,15 +1,22 @@
 {
   "name": "handrail",
-  "version": "0.1.2+f45161b7",
-  "description": "Agent Skill for handrail. An agent-first extension for htmx 4: lets agents read and drive the same page a person uses.",
+  "version": "0.1.2+0e7999d6",
+  "description": "Teaches Claude to build htmx 4 pages that an AI agent and a person can use together, where the person approves the actions you mark.",
   "author": {
     "name": "ironystock"
   },
   "homepage": "https://handrail.vibehyper.media",
+  "documentationUrl": "https://handrail.vibehyper.media",
+  "supportUrl": "https://github.com/ironystock/hx-vibe/issues",
   "repository": "https://github.com/ironystock/handrail",
   "license": "MIT",
   "keywords": [
+    "ai-agents",
+    "human-in-the-loop",
+    "approval",
+    "webmcp",
     "htmx",
-    "htmx-4"
+    "htmx-4",
+    "golang"
   ]
 }

@@ -8,7 +8,14 @@ From api.json, which tools/apidoc writes with go/doc over the module at the pin;
 
 *vibehyper:* Install with `go get github.com/ironystock/hyperplot/plot@v0.20.0` (Go 1.24 or later). The `internal/` and `examples/` packages are not API and are left out.
 
-Packages: `client`, `hx`, `plot`, `scale`.
+## Contents
+
+Search this file for `### func Name`, `### type Name` or `Type) Method` and read that part, rather than all of it. Methods, constants and variables stand under their type or package.
+
+- **package client**: `BrushHandler`, `BrushJS`, `Handler`, `JS`, `MarksHandler`, `MarksJS`, `TweenHandler`, `TweenJS`
+- **package hx**: `CheckPTag`, `IsPartial`, `IsRequest`, `Partial`, `Size`, `Tag`, `Brush`, `Brushed`, `Selection`, `Selected`, `Stream`, `NewStream`
+- **package plot**: `BinXY`, `Map`, `NiceThresholds`, `Ratio`, `Stylesheet`, `Area`, `Axis`, `Bar`, `Box`, `BoxStats`, `BubbleScale`, `Candle`, `Categories`, `Cells`, `Chart`, `Component`, `Curve`, `DirectLabelMode`, `Dot`, `Figure`, `ShapeArc`, `ShapeCircle`, `ShapeLine`, `ShapeRect`, `Floats`, `LegendMode`, `Line`, `Mark`, `Palette`, `RuleX`, `RuleY`, `Shape`, `SpanX`, `SpanY`, `Sparkline`, `Theme`, `DefaultTheme`, `TraceTheme`, `Times`, `TypeSizes`, `Values`, `Waterfall`
+- **package scale**: `FormatCompact`, `FormatExponent`, `FormatNumber`, `TickFormat`, `TickStep`, `Ticks`, `Band`, `NewBand`, `Linear`, `NewLinear`, `Time`, `NewTime`
 
 ## package client
 

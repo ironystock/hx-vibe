@@ -1,15 +1,22 @@
 {
   "name": "hyperplot",
-  "version": "0.20.0+a8981896",
-  "description": "Agent Skill for hyperplot. Live charts your server draws as SVG. No client chart library.",
+  "version": "0.20.0+615a4d09",
+  "description": "Teaches Claude to add live charts to htmx 4 pages. Your server draws them as SVG, in Go, Python, Node or any other language, with no chart library in the browser.",
   "author": {
     "name": "ironystock"
   },
   "homepage": "https://hyperplot.vibehyper.media",
+  "documentationUrl": "https://hyperplot.vibehyper.media",
+  "supportUrl": "https://github.com/ironystock/hx-vibe/issues",
   "repository": "https://github.com/ironystock/hyperplot",
   "license": "MIT",
   "keywords": [
+    "charts",
+    "svg",
+    "sse",
+    "data-visualization",
     "htmx",
-    "htmx-4"
+    "htmx-4",
+    "golang"
   ]
 }

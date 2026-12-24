@@ -9,12 +9,12 @@
     {
       "name": "hyperplot",
       "source": "./plugins/hyperplot",
-      "description": "Agent Skill for hyperplot. Live charts your server draws as SVG. No client chart library."
+      "description": "Teaches Claude to add live charts to htmx 4 pages. Your server draws them as SVG, in Go, Python, Node or any other language, with no chart library in the browser."
     },
     {
       "name": "handrail",
       "source": "./plugins/handrail",
-      "description": "Agent Skill for handrail. An agent-first extension for htmx 4: lets agents read and drive the same page a person uses."
+      "description": "Teaches Claude to build htmx 4 pages that an AI agent and a person can use together, where the person approves the actions you mark."
     }
   ]
 }

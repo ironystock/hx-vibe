@@ -8,7 +8,11 @@ From api.json, which tools/apidoc writes with go/doc over the module at the pin;
 
 *vibehyper:* Import `github.com/ironystock/handrail/hx`, at v0.1.2 (Go 1.24 or later, standard library only).
 
-Packages: `hx`.
+## Contents
+
+Search this file for `### func Name`, `### type Name` or `Type) Method` and read that part, rather than all of it. Methods, constants and variables stand under their type or package.
+
+- **package hx**: `AddVary`, `ClaimsAgent`, `Refuse`, `RefuseAgent`, `SetResult`, `Result`
 
 ## package hx
 
