@@ -15,7 +15,7 @@ handrail is an extension for htmx 4, one script (`hx-handrail.js`, registered as
 
 Pin: handrail @v0.1.2 (43d36b4) · spec 1 (working draft) · hx-handrail 0.1.2 · experimental. Every name, attribute, header and code in this skill exists at that pin; if the project has another version, say so, and check a name against the copy it serves before relying on it.
 
-Its state, from upstream: 0.1.2, experimental. The spec is a working draft, and `use` may still change. It isn't on npm. Publishing to WebMCP and named tools have run only against a stand-in, in browsers with a WebMCP flag switched on, and over the W3C WebMCP polyfill, which is not browser support. The client's browser tests have run in Microsoft Edge and Playwright's Chromium only. `HX-Handrail: agent` is a claim, never authentication: the server must authorize every request.
+Its state, from upstream: 0.1.2, experimental. The spec is a working draft, and `use` may still change. No package registry has it. Publishing to WebMCP and named tools have run only against a stand-in, in browsers with a WebMCP flag switched on, and over the W3C WebMCP polyfill, which is not browser support. The client's browser tests have run in Microsoft Edge and Playwright's Chromium only. `HX-Handrail: agent` is a claim, never authentication: the server must authorize every request.
 
 ## Start here
 
@@ -55,7 +55,7 @@ Condensed from upstream's client/README.md, spec/spec.md, docs/htmx.md, README.m
 - **`hx-csp` and `hx-preload="click"` get round the marks**. With `hx-csp`, give every marked element its nonce, or its marks are removed. Keep `hx-preload="click"` off anything that needs a confirm: it fetches first.
 - **Load htmx, then handrail, before any other extension** [htmx 4.0.2]. Your own script comes after both. Don't `defer` htmx or handrail. An extension that cancels an event hides it from the ones after it. There is no `hx-ext`.
 - **A page that sets `extensions` in `htmx-config` must list `handrail`** [htmx 4.0.2]. Left out, htmx refuses the registration and handrail does nothing at all.
-- **handrail isn't on npm: copy the script**. Take `client/hx-handrail.js`, or its `.min.js`, from the repo at the release tag, and serve it from your own origin.
+- **No package registry has handrail: use the script from its repo**. Take `client/hx-handrail.js`, or its `.min.js`, from the repo at the release tag, and serve it from your own origin.
 - **Give every row that has buttons a stable `id`** [htmx 4.0.2]. Without one, a morph can hand one row's button to another row, and the answer to an approved request can replace the wrong row.
 - **A request waiting for approval holds its `hx-sync` queue**. Elements that share the queue wait too, even when a person uses them. A newer request with the `replace` strategy aborts the one that is waiting.
 - **Poll in whole seconds** [htmx 4.0.2]. `every 2s`, never `every 1.5s`: htmx 4.0.2 then polls every millisecond.
@@ -69,7 +69,7 @@ Condensed from upstream's client/README.md, spec/spec.md, docs/htmx.md, README.m
 
 ## Load order
 
-htmx, then handrail, then the page's own script. Don't `defer` htmx or handrail, and load handrail before any other htmx extension. Copy `client/hx-handrail.js`, or `client/hx-handrail.min.js`, the same script minified, from [client/ at v0.1.2 (43d36b4)](https://github.com/ironystock/handrail/tree/43d36b41a8b2/client) and serve it from the project's own origin. A page that sets `extensions` in `htmx-config` must list `handrail`. Upstream's tags, verbatim:
+htmx, then handrail, then the page's own script. Don't `defer` htmx or handrail, and load handrail before any other htmx extension. The script isn't in this skill: if the project doesn't have it, ask the person before you add it. It is `client/hx-handrail.js`, or `client/hx-handrail.min.js`, the same script minified, in [client/ at v0.1.2 (43d36b4)](https://github.com/ironystock/handrail/tree/43d36b41a8b2/client); serve it from the project's own origin. A page that sets `extensions` in `htmx-config` must list `handrail`. Upstream's tags, verbatim:
 
 *From [docs/htmx.md, lines 14–18](https://github.com/ironystock/handrail/blob/43d36b41a8b2/docs/htmx.md#L14-L18) at v0.1.2 (43d36b4):*
 

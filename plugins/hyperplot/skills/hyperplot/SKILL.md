@@ -13,7 +13,7 @@ metadata:
 
 hyperplot draws charts on the server as SVG, and its htmx 4 extension `hx-plot.js` (registered as `plot`, with no `hx-ext`) keeps them live: htmx swaps each new frame in with `innerMorph`, and the extension carries tooltips, the keyboard position and open data tables across each swap and slides a time window that moved. A language-neutral wire spec fixes what a server writes and reads, so the server can be Go (the reference packages in `github.com/ironystock/hyperplot`), Python, Node or anything else. There is no client chart library. Optional companions: `hx-plot-brush.js`, `hx-plot-tween.js` and `hx-plot-marks.js`; stylesheet `hx-plot.css`.
 
-Pin: hyperplot @v0.20.0 (0592e98) · spec 1 (draft) · hx-plot 0.20.0 · pre-release. Every name, attribute, parameter, header and value form in this skill exists at that pin; if the project has another version, say so, and check a name against the copy it serves before relying on it. Pre-release: the npm package `htmx-ext-plot` is unpublished, and the Go module is tagged v0.20.0.
+Pin: hyperplot @v0.20.0 (0592e98) · spec 1 (draft) · hx-plot 0.20.0 · pre-release. Every name, attribute, parameter, header and value form in this skill exists at that pin; if the project has another version, say so, and check a name against the copy it serves before relying on it. Pre-release: no package registry has the scripts, and the Go module is tagged v0.20.0.
 
 ## Start here
 
@@ -78,21 +78,21 @@ Condensed from upstream's docs/htmx.md (its htmx 4 gotchas and production checkl
 - **`X.WrapLabels` reserves the second row even when nothing wraps**. The plot is that much shorter on every render, and in exchange it doesn't move as the data changes. X band axes only.
 - **`Dot.LabelsAvoidLines` moves labels, but never drops or adds one**. A label with no position clear of the lines stays where it was, and a moved one may sit farther from its dot.
 - **`X.KeepTick` labels that collide: the later wins**. The last kept label always shows; one just before it may not. `KeepTick` is passed the category, not the label `CategoryFormat` returns.
-- **Say it is pre-release; the npm package is unpublished**. Don't install it from npm or load it from a CDN: copy the scripts and the stylesheet from upstream `client/`, or serve them from Go. Names may still change.
+- **Say it is pre-release; no package registry has the scripts**. The scripts and the stylesheet are in upstream `client/`, and the Go module serves them too. Ask the person before you add either. Names may still change.
 
 ## Load order
 
-The stylesheet, htmx, the htmx extensions you use, then `hx-plot.js` and its companions, with the `htmx-config` meta tag in the `<head>` before htmx. Copy the `/static/` files from [client/ at v0.20.0 (0592e98)](https://github.com/ironystock/hyperplot/tree/0592e9879bb6/client), or serve them from Go. Leave out the companions you don't use. Upstream's setup, verbatim:
+The stylesheet, htmx, the htmx extensions you use, then `hx-plot.js` and its companions, with the `htmx-config` meta tag in the `<head>` before htmx. Keep loading htmx from where the project already does. hyperplot's own files aren't in this skill: if the project doesn't have them, ask the person before you add them. They are in [client/ at v0.20.0 (0592e98)](https://github.com/ironystock/hyperplot/tree/0592e9879bb6/client), and the Go module can serve them too. Leave out the companions you don't use. Upstream's setup:
 
-*From [docs/htmx.md, lines 72–84](https://github.com/ironystock/hyperplot/blob/0592e9879bb6/docs/htmx.md#L72-L84) at v0.20.0 (0592e98):*
+*From [docs/htmx.md, lines 72–84](https://github.com/ironystock/hyperplot/blob/0592e9879bb6/docs/htmx.md#L72-L84) at v0.20.0 (0592e98), with htmx served from the same place as the rest:*
 
 ```html
 <link rel="stylesheet" href="/static/hx-plot.css">
 
-<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script src="/static/htmx.min.js"></script>
 <!-- Only the htmx extensions you use: -->
-<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-ptag.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-sse.min.js"></script>
+<script src="/static/hx-ptag.js"></script>
+<script src="/static/hx-sse.min.js"></script>
 <!-- The chart extension, and its optional companions: -->
 <script src="/static/hx-plot.js"></script>
 <script src="/static/hx-plot-brush.js"></script>  <!-- brushing (pattern 6) -->
@@ -117,11 +117,11 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
   img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'
 ```
 
-Under it, `script-src 'self'` blocks the CDN tags in the load order above, so htmx never loads. Either self-host htmx and its extensions as well, or add the pinned release's directory, `https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/`, to `script-src`: never the bare origin `https://cdn.jsdelivr.net`, which serves any package anyone publishes. Add Subresource Integrity (`integrity` and `crossorigin`) to those tags too. Upstream: [docs/htmx.md, lines 1251–1257](https://github.com/ironystock/hyperplot/blob/0592e9879bb6/docs/htmx.md#L1251-L1257) at v0.20.0 (0592e98).
+Under it, everything in the load order above loads, because the page's own origin serves it. If the project loads htmx from a CDN, `script-src 'self'` blocks it, so htmx never runs: serve htmx and its extensions yourself as well, or add that htmx release's own directory on the CDN to `script-src`, never the CDN's bare origin, which serves any package anyone publishes. Add Subresource Integrity (`integrity` and `crossorigin`) to those tags too. Upstream: [docs/htmx.md, lines 1251–1257](https://github.com/ironystock/hyperplot/blob/0592e9879bb6/docs/htmx.md#L1251-L1257) at v0.20.0 (0592e98).
 
 ## Serving the files from Go
 
-The page's `/static/` files come from upstream `client/` or from Go: the `client` package serves the scripts (it has no CSS handler), and the stylesheet is `plot.Stylesheet()`, the same bytes as `hx-plot.css`. Upstream's routes, verbatim:
+The page's `/static/` files can come from Go: the `client` package serves the scripts (it has no CSS handler), and the stylesheet is `plot.Stylesheet()`, the same bytes as `hx-plot.css`. Upstream's routes, verbatim:
 
 *From [docs/htmx.md, lines 129–149](https://github.com/ironystock/hyperplot/blob/0592e9879bb6/docs/htmx.md#L129-L149) at v0.20.0 (0592e98):*
 

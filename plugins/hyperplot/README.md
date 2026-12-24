@@ -2,11 +2,6 @@
 
 Teaches Claude to add live charts to htmx 4 pages. Your server draws them as SVG, in Go, Python, Node or any other language, with no chart library in the browser.
 
-```text
-/plugin marketplace add ironystock/hx-vibe
-/plugin install hyperplot@hx-vibe
-```
-
 ## Try it
 
 - "Add a latency chart to my htmx page that refreshes every few seconds. The server is Go."
@@ -17,7 +12,7 @@ Claude loads the skill when a request like these comes up, reads the reference f
 
 ## What it runs and fetches
 
-Nothing. The plugin is Markdown and an icon: no hooks, scripts or servers, and it collects no data. The code Claude writes with it may load htmx from the jsDelivr CDN, and uses hyperplot's scripts and stylesheet, copied from its GitHub repository or served by its Go module.
+Nothing. The plugin is Markdown and an icon: no hooks, scripts or servers, and it collects no data. The code Claude writes with it uses hyperplot's scripts and stylesheet, or its Go module. They aren't in the plugin: if your project doesn't have them, Claude asks you before adding them from hyperplot's GitHub repository.
 
 ## If something goes wrong
 
@@ -26,4 +21,4 @@ Nothing. The plugin is Markdown and an icon: no hooks, scripts or servers, and i
 - **A name doesn't exist:** this plugin is for hyperplot 0.20.0. Check which release your project has.
 - **Anything else:** [open an issue](https://github.com/ironystock/hx-vibe/issues).
 
-[hyperplot](https://github.com/ironystock/hyperplot) is pre-release. Docs: <https://hyperplot.vibehyper.media>
+[hyperplot](https://github.com/ironystock/hyperplot) is pre-release. Docs: [hyperplot.vibehyper.media](https://hyperplot.vibehyper.media)

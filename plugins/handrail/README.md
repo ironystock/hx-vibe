@@ -2,11 +2,6 @@
 
 Teaches Claude to build htmx 4 pages that an AI agent and a person can use together, where the person approves the actions you mark.
 
-```text
-/plugin marketplace add ironystock/hx-vibe
-/plugin install handrail@hx-vibe
-```
-
 ## Try it
 
 - "Let an AI agent work on this htmx page, but ask the person before it deletes anything."
@@ -17,7 +12,7 @@ Claude loads the skill when a request like these comes up, reads the reference f
 
 ## What it runs and fetches
 
-Nothing. The plugin is Markdown and an icon: no hooks, scripts or servers, and it collects no data. The code Claude writes with it uses a copy of handrail's script, which you or Claude take from its GitHub repository, and may add the handrail module to a Go project.
+Nothing. The plugin is Markdown and an icon: no hooks, scripts or servers, and it collects no data. The code Claude writes with it uses handrail's script and, on a Go server, its Go module. They aren't in the plugin: if your project doesn't have them, Claude asks you before adding them from handrail's GitHub repository.
 
 ## If something goes wrong
 
@@ -26,4 +21,4 @@ Nothing. The plugin is Markdown and an icon: no hooks, scripts or servers, and i
 - **A name doesn't exist:** this plugin is for handrail 0.1.2. Check which release your project has.
 - **Anything else:** [open an issue](https://github.com/ironystock/hx-vibe/issues).
 
-[handrail](https://github.com/ironystock/handrail) is experimental. Docs: <https://handrail.vibehyper.media>
+[handrail](https://github.com/ironystock/handrail) is experimental. Docs: [handrail.vibehyper.media](https://handrail.vibehyper.media)
